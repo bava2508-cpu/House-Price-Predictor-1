@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HomeScope</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="welcome-panel">
+            <div class="brand"><span>H</span> HomeScope</div>
+            <h1>Property value,<br>made clearer.</h1>
+            <p>Explore a practical house estimate using area, rooms, location, and property type.</p>
+
+            <div class="house-icon">
+                <div class="roof"></div>
+                <div class="house">
+                    <div class="door"></div>
+                    <div class="window window-one"></div>
+                    <div class="window window-two"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <form class="login-card" id="loginForm">
+<p class="eyebrow">HOME VALUE INTELLIGENCE</p>
+            <h2>Welcome back</h2>
+
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="name@example.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" minlength="4" placeholder="Enter your password" required>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <p class="error" id="errorMessage"></p>
+                <button type="submit">Login</button>
+
+                <p class="signup">New user? <a href="#">Create an account</a></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        var loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var errorMessage = document.getElementById("errorMessage");
+
+            if (email === "" || password.length < 4) {
+                errorMessage.textContent = "Please enter a valid email and password.";
+                return;
+            }
+
+            localStorage.setItem("housePredictorLoggedIn", "yes");
+            window.location.href = "h.html";
+        });
+    </script>
+</body>
+</html>

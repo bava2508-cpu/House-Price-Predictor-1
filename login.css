@@ -1,0 +1,273 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #252d29;
+    background: #f4f0e6;
+    font-family: Arial, sans-serif;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.welcome-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 8%;
+    color: white;
+    background: #222825;
+    animation: panelIn 0.7s ease;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.brand span {
+    display: inline-grid;
+    width: 40px;
+    height: 40px;
+    margin-right: 8px;
+    place-items: center;
+    color: #222825;
+    background: #cfe1b6;
+    border-radius: 50%;
+}
+
+.welcome-panel h1 {
+    max-width: 500px;
+    margin: 90px 0 18px;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.05;
+}
+
+.welcome-panel p {
+    max-width: 430px;
+    color: #d3e1da;
+    line-height: 1.7;
+}
+
+.house-icon {
+    position: absolute;
+    right: 8%;
+    bottom: 50px;
+    width: 180px;
+    height: 150px;
+    animation: floatHouse 3s ease-in-out infinite alternate;
+}
+
+.roof {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 140px;
+    height: 140px;
+    background: #cfe1b6;
+    transform: rotate(45deg);
+    border-radius: 8px;
+}
+
+.house {
+    position: absolute;
+    left: 35px;
+    bottom: 0;
+    width: 110px;
+    height: 95px;
+    background: #f4f0e6;
+    border-radius: 3px;
+}
+
+.door {
+    position: absolute;
+    left: 43px;
+    bottom: 0;
+    width: 28px;
+    height: 48px;
+    background: #28745a;
+}
+
+.window {
+    position: absolute;
+    top: 28px;
+    width: 20px;
+    height: 20px;
+    background: #91bda8;
+}
+
+.window-one { left: 12px; }
+.window-two { right: 12px; }
+
+.login-panel {
+    display: grid;
+    place-items: center;
+    padding: 30px;
+}
+
+.login-card {
+    width: min(420px, 100%);
+    animation: formIn 0.8s ease 0.15s both;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #28745a;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.login-card h2 {
+    margin: 0 0 28px;
+    font-family: Georgia, serif;
+    font-size: 38px;
+}
+
+.login-card label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.login-card input[type="email"],
+.login-card input[type="password"] {
+    width: 100%;
+    height: 50px;
+    padding: 0 13px;
+    color: #252d29;
+    background: white;
+    border: 1px solid #dbe2da;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    border-color: #28745a;
+    outline: 3px solid rgba(40, 116, 90, 0.16);
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+.options .remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: normal;
+}
+
+.options a,
+.signup a {
+    color: #28745a;
+}
+
+.error {
+    min-height: 18px;
+    margin: 4px 0;
+    color: #b04b42;
+    font-size: 12px;
+}
+
+.login-card button {
+    width: 100%;
+    height: 52px;
+    color: white;
+    background: #28745a;
+    border: 0;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.login-card button:hover {
+    background: #222825;
+    transform: translateY(-2px);
+}
+
+.signup {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@keyframes panelIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes formIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatHouse {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+@media (max-width: 800px) {
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-panel {
+        min-height: 320px;
+    }
+
+    .welcome-panel h1 {
+        margin-top: 55px;
+        font-size: 42px;
+    }
+
+    .house-icon {
+        width: 130px;
+        transform: scale(0.7);
+        transform-origin: bottom right;
+        opacity: 0.7;
+    }
+
+    .login-panel {
+        min-height: 480px;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-panel {
+        min-height: 260px;
+        padding: 24px 20px;
+    }
+
+    .welcome-panel h1 {
+        margin-top: 38px;
+        font-size: 34px;
+    }
+
+    .welcome-panel p,
+    .house-icon {
+        display: none;
+    }
+
+    .login-panel {
+        padding: 30px 20px;
+    }
+
+    .login-card h2 {
+        font-size: 30px;
+    }
+}
